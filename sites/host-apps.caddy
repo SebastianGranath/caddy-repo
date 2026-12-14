@@ -9,8 +9,8 @@
 	reverse_proxy host.docker.internal:80
 }
 
-# Home Assistant (host network, port 8123). Needs use_x_forwarded_for and
-# trusted_proxies in its configuration.yaml, or it answers 400 Bad Request.
+# Home Assistant (host network, port 8123). HA must trust Caddy, or it answers
+# 400 Bad Request: Settings > System > Network, reverse proxy (see README).
 {$HOME_ASSISTANT_HOST} {
 	import {$CADDY_TLS:tls_internal}
 	reverse_proxy host.docker.internal:8123

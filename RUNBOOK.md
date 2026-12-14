@@ -34,7 +34,7 @@ docker network create caddy                                # if "network caddy n
 | `.local` names don't open on PC or Android | They often don't resolve there. Use the vtlabs.eu names. |
 | Old settings still active after `git pull` or `.env` edit | `docker compose up -d --build --force-recreate` (a plain `up -d` can keep the old container). |
 | Certificate error, logs show Let's Encrypt 404 or DNS errors | Often temporary: Caddy retries by itself, wait a few minutes. Check API Access is on for vtlabs.eu at Porkbun and the keys in `.env`. Porkbun's parking records must stay deleted. |
-| Home Assistant: 400 Bad Request | `configuration.yaml` needs `http: use_x_forwarded_for: true` and `trusted_proxies: [172.16.0.0/12]`, then `docker restart homeassistant`. Still 400? Check the file HA really reads: `docker exec homeassistant grep -n -A4 '^http:' /config/configuration.yaml` (one `http:` only, indented under it). |
+| Home Assistant: 400 Bad Request | HA must trust Caddy: Settings > System > Network, "Use X-Forwarded-For" on, trusted proxy `172.16.0.0/12`. Not in `configuration.yaml`: newer HA ignores its `http:` block. |
 | 502 Bad Gateway | The app behind it is down: `docker ps`, then start it. For prepp, check the app is on the `caddy` network: `docker network inspect caddy`. |
 | Caddy won't start: "address already in use" | Something else took 443 or 8081: `sudo ss -tlnp \| grep -E ':(443\|8081) '`. |
 | Caddy won't start: Caddyfile error | A host name in `.env` is empty, or a typo in `sites/`. Logs name the line. |

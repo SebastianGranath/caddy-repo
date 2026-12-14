@@ -88,15 +88,11 @@ names again.
 `HOME_ASSISTANT_HOST`, `MORNING_HOST` and `PORTAINER_HOST` in `.env` and add each name to Pi-hole's Local DNS
 Records, pointing at the Pi.
 
-Home Assistant refuses proxied requests until it trusts Caddy. Add this to its
-`configuration.yaml` and restart it:
-
-```yaml
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-    - 172.16.0.0/12   # Docker's networks, where Caddy's requests come from
-```
+Home Assistant answers 400 Bad Request to proxied requests until it trusts Caddy. Newer HA
+versions ignore an `http:` block in `configuration.yaml` (and show a Repair about it), so set
+this in the UI: Settings > System > Network, turn on "Use X-Forwarded-For" and add the trusted
+proxy `172.16.0.0/12` (Docker's networks, where Caddy's requests come from). Remove the yaml
+`http:` block.
 
 To drop one of these apps, delete its block from `sites/host-apps.caddy`; a name left empty in
 `.env` stops Caddy from starting.
