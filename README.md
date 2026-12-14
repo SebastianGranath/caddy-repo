@@ -12,6 +12,7 @@ reaches them there by a name (an alias). Each app has one file in `sites/`.
 Caddyfile              the two certificate modes, then loads every sites/*.caddy
 Dockerfile             Caddy plus the Porkbun DNS plugin
 sites/sunday-prepp.caddy  https + http for Sunday Prepp, proxied to sunday-prepp:8000
+RUNBOOK.md             setup overview, restarts and fixes
 docker-compose.yml     the Caddy container, its ports and the shared network
 .env.example           ports and host names (no secrets)
 ```
