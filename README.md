@@ -83,9 +83,9 @@ names again.
 ## Pi-hole, Home Assistant and other apps on the Pi
 
 `sites/host-apps.caddy` fronts apps that only publish a port on the Pi: Pi-hole's admin page
-(port 80), Home Assistant (8123) and the morning routine app (8080). Caddy reaches them through
+(port 80), Home Assistant (8123), the morning routine app (8080) and Portainer (9000). Caddy reaches them through
 `host.docker.internal`, so the apps themselves stay as they are. Set `PIHOLE_HOST`,
-`HOME_ASSISTANT_HOST` and `MORNING_HOST` in `.env` and add each name to Pi-hole's Local DNS
+`HOME_ASSISTANT_HOST`, `MORNING_HOST` and `PORTAINER_HOST` in `.env` and add each name to Pi-hole's Local DNS
 Records, pointing at the Pi.
 
 Home Assistant refuses proxied requests until it trusts Caddy. Add this to its

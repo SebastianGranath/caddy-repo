@@ -21,3 +21,9 @@
 	import {$CADDY_TLS:tls_internal}
 	reverse_proxy host.docker.internal:8080
 }
+
+# Portainer (host port 9000, its plain-http port; 9443 is its own self-signed https).
+{$PORTAINER_HOST} {
+	import {$CADDY_TLS:tls_internal}
+	reverse_proxy host.docker.internal:9000
+}

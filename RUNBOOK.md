@@ -8,6 +8,7 @@
 | pihole.vtlabs.eu | host port 80 (`/admin`) | `pihole` container |
 | ha.vtlabs.eu | host port 8123 | `homeassistant` (host network) |
 | morning.vtlabs.eu | host port 8080 | `mornings` container |
+| portainer.vtlabs.eu | host port 9000 | `portainer` container |
 
 - Caddy (`~/caddy-repo`) listens on 443 (https) and 8081 (http, for printed QR codes). Pi-hole keeps 80 and 53.
 - Certificates come from Let's Encrypt over Porkbun DNS (`CADDY_TLS=tls_porkbun`); nothing is open to the internet.
@@ -33,7 +34,7 @@ docker network create caddy                                # if "network caddy n
 | `.local` names don't open on PC or Android | They often don't resolve there. Use the vtlabs.eu names. |
 | Old settings still active after `git pull` or `.env` edit | `docker compose up -d --build --force-recreate` (a plain `up -d` can keep the old container). |
 | Certificate error, logs show Let's Encrypt 404 or DNS errors | Often temporary: Caddy retries by itself, wait a few minutes. Check API Access is on for vtlabs.eu at Porkbun and the keys in `.env`. Porkbun's parking records must stay deleted. |
-| Home Assistant: 400 Bad Request | `configuration.yaml` needs `http: use_x_forwarded_for: true` and `trusted_proxies: [172.16.0.0/12]`, then `docker restart homeassistant`. |
+| Home Assistant: 400 Bad Request | `configuration.yaml` needs `http: use_x_forwarded_for: true` and `trusted_proxies: [172.16.0.0/12]`, then `docker restart homeassistant`. Still 400? Check the file HA really reads: `docker exec homeassistant grep -n -A4 '^http:' /config/configuration.yaml` (one `http:` only, indented under it). |
 | 502 Bad Gateway | The app behind it is down: `docker ps`, then start it. For prepp, check the app is on the `caddy` network: `docker network inspect caddy`. |
 | Caddy won't start: "address already in use" | Something else took 443 or 8081: `sudo ss -tlnp \| grep -E ':(443\|8081) '`. |
 | Caddy won't start: Caddyfile error | A host name in `.env` is empty, or a typo in `sites/`. Logs name the line. |
