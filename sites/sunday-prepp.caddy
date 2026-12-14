@@ -1,8 +1,8 @@
 # Sunday Prepp (github.com/SebastianGranath/sunday-prepp).
-# Home Wi-Fi only. "tls internal" issues a local certificate so the phone can
-# install the PWA, which needs HTTPS. See README for trusting Caddy's root CA.
+# HTTPS is needed for the phone to install the PWA. The certificate comes from
+# CADDY_TLS in .env: Caddy's local one, or a real one for your own domain.
 {$SUNDAY_PREPP_HOST:sunday-prepp.local} {
-	tls internal
+	import {$CADDY_TLS:tls_internal}
 	encode gzip
 	reverse_proxy sunday-prepp:8000
 }

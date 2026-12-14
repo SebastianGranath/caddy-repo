@@ -1,4 +1,27 @@
 # One Caddy for every self-hosted app on the Pi. Each app gets a file in sites/;
-# they are all loaded here. Apps join the shared "caddy" Docker network and Caddy
-# reaches them by their network alias (see README).
+# they are all loaded at the end. Apps join the shared "caddy" Docker network and
+# Caddy reaches them by their network alias (see README).
+
+# How sites get their certificate. A site file says "import {$CADDY_TLS:tls_internal}",
+# so CADDY_TLS in .env picks one of these for every site at once.
+
+# Caddy's own local certificate: for .local names on the home Wi-Fi. Phones need
+# Caddy's root certificate installed once.
+(tls_internal) {
+	tls internal
+}
+
+# A real Let's Encrypt certificate for a name on your own domain at Porkbun, proven
+# through a DNS record (DNS-01), so nothing on the Pi has to be open to the internet.
+# Public resolvers check the record, since Pi-hole answers the name locally.
+(tls_porkbun) {
+	tls {
+		dns porkbun {
+			api_key {env.PORKBUN_API_KEY}
+			api_secret_key {env.PORKBUN_API_SECRET_KEY}
+		}
+		resolvers 1.1.1.1 9.9.9.9
+	}
+}
+
 import /etc/caddy/sites/*.caddy

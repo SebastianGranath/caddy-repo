@@ -1,8 +1,11 @@
 services:
   caddy:
-    image: caddy:2-alpine
+    # Caddy plus the Porkbun DNS plugin (see Dockerfile). Rebuild to update Caddy:
+    # docker compose build --pull && docker compose up -d
+    build: .
+    image: caddy-porkbun:local
     restart: unless-stopped
-    # Only host names and ports live in .env; Caddy never sees the apps' secrets.
+    # Host names, ports and the Porkbun API key. Caddy never sees the apps' secrets.
     env_file: .env
     ports:
       # Change in .env if something else (e.g. Pi-hole) already uses 80 or 443.
