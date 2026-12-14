@@ -3,7 +3,12 @@
 
 # OctoPrint + Klipper on the printer Pi. OctoPi's haproxy listens on 80 and passes
 # OctoPrint (5000) and the webcam (/webcam/) through; websockets work as-is.
+# X-Scheme tells OctoPrint the browser used https. Without it OctoPrint thinks it is
+# on http port 80, names its login cookie _P80 instead of _P443, and logins fail with
+# a CSRF error. haproxy keeps an X-Scheme it receives.
 {$OCTOPRINT_HOST} {
 	import {$CADDY_TLS:tls_internal}
-	reverse_proxy {$OCTOPRINT_UPSTREAM:192.168.1.25:80}
+	reverse_proxy {$OCTOPRINT_UPSTREAM:192.168.1.25:80} {
+		header_up X-Scheme https
+	}
 }
