@@ -98,6 +98,12 @@ proxy `172.16.0.0/12` (Docker's networks, where Caddy's requests come from). Rem
 To drop one of these apps, delete its block from `sites/host-apps.caddy`; a name left empty in
 `.env` stops Caddy from starting.
 
+## Other machines on the network
+
+`sites/lan-devices.caddy` proxies to other devices by IP, such as OctoPrint on the printer Pi
+(`OCTOPRINT_HOST`, `OCTOPRINT_UPSTREAM`). Their Pi-hole records point at this Pi, where Caddy
+runs, not at the device. Give the device a fixed IP in the router.
+
 ## Start page
 
 `home/index.html` is served on `HOME_PAGE_HOST` (e.g. the bare domain) and links to every app.

@@ -9,6 +9,7 @@
 | pihole.vtlabs.eu | host port 80 (`/admin`) | `pihole` container |
 | ha.vtlabs.eu | host port 8123 | `homeassistant` (host network) |
 | morning.vtlabs.eu | host port 8080 | `mornings` container |
+| print.vtlabs.eu | 192.168.1.25:80 (OctoPi haproxy) | printer Pi |
 | portainer.vtlabs.eu | host port 9000 | `portainer` container |
 
 - Caddy (`~/caddy-repo`) listens on 443 (https) and 8081 (http, for printed QR codes). Pi-hole keeps 80 and 53.
@@ -41,3 +42,4 @@ docker network create caddy                                # if "network caddy n
 | Caddy won't start: Caddyfile error | A host name in `.env` is empty, or a typo in `sites/`. Logs name the line. |
 | Pi's IP changed | Give it a fixed IP in the router, update the Pi-hole records. |
 | Start page shows an old list | Edit `home/index.html`, `git pull` on the Pi, reload the page. No restart needed. |
+| print.vtlabs.eu: 502 | Printer Pi off or its IP changed: `curl -sI http://192.168.1.25` from the main Pi. Give it a fixed IP in the router. |

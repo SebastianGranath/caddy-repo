@@ -1,0 +1,9 @@
+# Other machines on the home network. Caddy on the main Pi proxies to them, so their
+# names point at the main Pi in Pi-hole, not at the device itself.
+
+# OctoPrint + Klipper on the printer Pi. OctoPi's haproxy listens on 80 and passes
+# OctoPrint (5000) and the webcam (/webcam/) through; websockets work as-is.
+{$OCTOPRINT_HOST} {
+	import {$CADDY_TLS:tls_internal}
+	reverse_proxy {$OCTOPRINT_UPSTREAM:192.168.1.25:80}
+}
