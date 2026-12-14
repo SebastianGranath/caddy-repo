@@ -4,6 +4,7 @@
 
 | Name | Goes to | Runs as |
 |---|---|---|
+| vtlabs.eu | start page, `home/index.html` | Caddy itself |
 | prepp.vtlabs.eu | `sunday-prepp:8000` on the `caddy` network | `~/sunday-prepp` |
 | pihole.vtlabs.eu | host port 80 (`/admin`) | `pihole` container |
 | ha.vtlabs.eu | host port 8123 | `homeassistant` (host network) |
@@ -39,3 +40,4 @@ docker network create caddy                                # if "network caddy n
 | Caddy won't start: "address already in use" | Something else took 443 or 8081: `sudo ss -tlnp \| grep -E ':(443\|8081) '`. |
 | Caddy won't start: Caddyfile error | A host name in `.env` is empty, or a typo in `sites/`. Logs name the line. |
 | Pi's IP changed | Give it a fixed IP in the router, update the Pi-hole records. |
+| Start page shows an old list | Edit `home/index.html`, `git pull` on the Pi, reload the page. No restart needed. |

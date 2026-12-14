@@ -1,0 +1,7 @@
+# Start page with links to every app (home/index.html), on the bare domain.
+{$HOME_PAGE_HOST} {
+	import {$CADDY_TLS:tls_internal}
+	encode gzip
+	root * /srv/home
+	file_server
+}

@@ -11,6 +11,7 @@ reaches them there by a name (an alias). Each app has one file in `sites/`.
 ```
 Caddyfile              the two certificate modes, then loads every sites/*.caddy
 Dockerfile             Caddy plus the Porkbun DNS plugin
+home/index.html        start page linking every app (edit the list at the bottom)
 sites/sunday-prepp.caddy  https + http for Sunday Prepp, proxied to sunday-prepp:8000
 RUNBOOK.md             setup overview, restarts and fixes
 docker-compose.yml     the Caddy container, its ports and the shared network
@@ -97,6 +98,12 @@ proxy `172.16.0.0/12` (Docker's networks, where Caddy's requests come from). Rem
 To drop one of these apps, delete its block from `sites/host-apps.caddy`; a name left empty in
 `.env` stops Caddy from starting.
 
+## Start page
+
+`home/index.html` is served on `HOME_PAGE_HOST` (e.g. the bare domain) and links to every app.
+Links are built from the page's own domain, so adding an app is one line in its `apps` list. It
+updates on reload, no restart needed. Add the name to Pi-hole's Local DNS Records too.
+
 ## Add another app
 
 1. In the app's `docker-compose.yml`, put the service on the `caddy` network with an alias:
@@ -115,6 +122,7 @@ To drop one of these apps, delete its block from `sites/host-apps.caddy`; a name
 
 2. Add `sites/my-app.caddy` (copy `sunday-prepp.caddy`, change the host name and
    `reverse_proxy my-app:<port>`), and its host name to `.env` if you use a placeholder.
+   Add it to the start page's list in `home/index.html`.
 3. Reload Caddy: `docker compose up -d --force-recreate` (needed after changing `.env`), or for a
    site file alone `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
 

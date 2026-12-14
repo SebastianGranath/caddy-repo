@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --line:#e4e2dd; --accent:#2f6f5e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141415; --card:#1e1e20; --text:#f1f1f3; --muted:#9a9aa0; --line:#2c2c30; --accent:#7cc4ad; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+         font:16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         display:flex; justify-content:center; padding:48px 20px; }
+  main { width:100%; max-width:720px; }
+  h1 { font-size:28px; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  ul { list-style:none; margin:0; padding:0; display:grid; gap:12px;
+       grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); }
+  a { display:block; height:100%; padding:16px 18px; background:var(--card); color:inherit;
+      text-decoration:none; border:1px solid var(--line); border-radius:12px;
+      transition:border-color .15s, transform .15s; }
+  a:hover, a:focus-visible { border-color:var(--accent); transform:translateY(-1px); outline:none; }
+  .name { font-weight:600; display:flex; align-items:center; gap:10px; }
+  .icon { font-size:20px; }
+  .desc { color:var(--muted); font-size:14px; margin-top:4px; }
+  .host { color:var(--accent); font-size:13px; margin-top:8px; font-family:ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Home</h1>
+  <p class="sub">Everything on the Pi. Works on the home Wi-Fi only.</p>
+  <ul id="apps"></ul>
+</main>
+<script>
+  // Add an app here: its subdomain, a name, one line and an emoji.
+  // Links are built from this page's own domain, e.g. prepp + vtlabs.eu.
+  const apps = [
+    { sub: "prepp",     name: "Sunday Prepp",    desc: "Meal planning, shopping and weight", icon: "🥗" },
+    { sub: "ha",        name: "Home Assistant",  desc: "Smart home",                         icon: "🏠" },
+    { sub: "morning",   name: "Morning routine", desc: "Start of the day",                   icon: "☀️" },
+    { sub: "pihole",    name: "Pi-hole",         desc: "DNS and ad blocking",                icon: "🛡️" },
+    { sub: "portainer", name: "Portainer",       desc: "Docker containers",                  icon: "🐳" },
+  ];
+  const list = document.getElementById("apps");
+  for (const app of apps) {
+    const host = `${app.sub}.${location.hostname}`;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = `https://${host}/`;
+    a.innerHTML = `<div class="name"><span class="icon"></span><span class="label"></span></div>
+                   <div class="desc"></div><div class="host"></div>`;
+    a.querySelector(".icon").textContent = app.icon;
+    a.querySelector(".label").textContent = app.name;
+    a.querySelector(".desc").textContent = app.desc;
+    a.querySelector(".host").textContent = host;
+    li.append(a);
+    list.append(li);
+  }
+</script>
+</body>
+</html>
