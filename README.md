@@ -79,6 +79,27 @@ instead add an A record at Porkbun pointing the name at the Pi's private IP; som
 such answers ("DNS rebind protection"). To go back, set `CADDY_TLS=tls_internal` and the `.local`
 names again.
 
+## Pi-hole, Home Assistant and other apps on the Pi
+
+`sites/host-apps.caddy` fronts apps that only publish a port on the Pi: Pi-hole's admin page
+(port 80), Home Assistant (8123) and the morning routine app (8080). Caddy reaches them through
+`host.docker.internal`, so the apps themselves stay as they are. Set `PIHOLE_HOST`,
+`HOME_ASSISTANT_HOST` and `MORNING_HOST` in `.env` and add each name to Pi-hole's Local DNS
+Records, pointing at the Pi.
+
+Home Assistant refuses proxied requests until it trusts Caddy. Add this to its
+`configuration.yaml` and restart it:
+
+```yaml
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 172.16.0.0/12   # Docker's networks, where Caddy's requests come from
+```
+
+To drop one of these apps, delete its block from `sites/host-apps.caddy`; a name left empty in
+`.env` stops Caddy from starting.
+
 ## Add another app
 
 1. In the app's `docker-compose.yml`, put the service on the `caddy` network with an alias:

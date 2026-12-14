@@ -16,6 +16,9 @@ services:
       - ./sites:/etc/caddy/sites:ro
       - caddy_data:/data
       - caddy_config:/config
+    extra_hosts:
+      # The Pi itself, for apps that only publish a host port (sites/host-apps.caddy).
+      - "host.docker.internal:host-gateway"
     networks:
       - caddy
 

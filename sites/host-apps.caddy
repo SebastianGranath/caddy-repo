@@ -1,0 +1,23 @@
+# Apps that run on the Pi itself or in containers that only publish a host port.
+# Caddy reaches them through host.docker.internal (the Pi, see docker-compose.yml),
+# so those apps need no changes. Set each name in .env; see README.
+
+# Pi-hole's admin page (host port 80). The DNS server itself is not touched.
+{$PIHOLE_HOST} {
+	import {$CADDY_TLS:tls_internal}
+	redir / /admin/ 302
+	reverse_proxy host.docker.internal:80
+}
+
+# Home Assistant (host network, port 8123). Needs use_x_forwarded_for and
+# trusted_proxies in its configuration.yaml, or it answers 400 Bad Request.
+{$HOME_ASSISTANT_HOST} {
+	import {$CADDY_TLS:tls_internal}
+	reverse_proxy host.docker.internal:8123
+}
+
+# Morning routine app (host port 8080).
+{$MORNING_HOST} {
+	import {$CADDY_TLS:tls_internal}
+	reverse_proxy host.docker.internal:8080
+}
