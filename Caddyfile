@@ -1,0 +1,4 @@
+# One Caddy for every self-hosted app on the Pi. Each app gets a file in sites/;
+# they are all loaded here. Apps join the shared "caddy" Docker network and Caddy
+# reaches them by their network alias (see README).
+import /etc/caddy/sites/*.caddy

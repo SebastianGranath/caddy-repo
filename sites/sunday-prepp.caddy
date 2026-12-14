@@ -1,0 +1,15 @@
+# Sunday Prepp (github.com/SebastianGranath/sunday-prepp).
+# Home Wi-Fi only. "tls internal" issues a local certificate so the phone can
+# install the PWA, which needs HTTPS. See README for trusting Caddy's root CA.
+{$SUNDAY_PREPP_HOST:sunday-prepp.local} {
+	tls internal
+	encode gzip
+	reverse_proxy sunday-prepp:8000
+}
+
+# Plain http too, without the redirect to https: the QR codes on printed recipes
+# use it, so a phone opens them without a certificate warning.
+http://{$SUNDAY_PREPP_HOST:sunday-prepp.local} {
+	encode gzip
+	reverse_proxy sunday-prepp:8000
+}

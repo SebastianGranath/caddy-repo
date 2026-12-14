@@ -1,0 +1,29 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    # Only host names and ports live in .env; Caddy never sees the apps' secrets.
+    env_file: .env
+    ports:
+      # Change in .env if something else (e.g. Pi-hole) already uses 80 or 443.
+      - "${CADDY_HTTP_PORT:-80}:80"
+      - "${CADDY_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites:/etc/caddy/sites:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - caddy
+
+networks:
+  # Shared with the apps. Create it once: docker network create caddy
+  caddy:
+    external: true
+
+volumes:
+  # Holds Caddy's local certificate authority. Keep it: a new one means
+  # trusting a new root certificate on every phone.
+  caddy_data:
+    name: caddy_data
+  caddy_config:
