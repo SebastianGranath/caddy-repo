@@ -2,11 +2,12 @@
 # Caddy reaches them through host.docker.internal (the Pi, see docker-compose.yml),
 # so those apps need no changes. Set each name in .env; see README.
 
-# Pi-hole's admin page (host port 80). The DNS server itself is not touched.
+# Pi-hole's admin page (the host port its web UI is published on, PIHOLE_UPSTREAM).
+# The DNS server itself is not touched.
 {$PIHOLE_HOST} {
 	import {$CADDY_TLS:tls_internal}
 	redir / /admin/ 302
-	reverse_proxy host.docker.internal:80
+	reverse_proxy {$PIHOLE_UPSTREAM:host.docker.internal:80}
 }
 
 # Home Assistant (host network, port 8123). HA must trust Caddy, or it answers

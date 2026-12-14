@@ -43,3 +43,4 @@ docker network create caddy                                # if "network caddy n
 | Pi's IP changed | Give it a fixed IP in the router, update the Pi-hole records. |
 | Start page shows an old list | Edit `home/index.html`, `git pull` on the Pi, reload the page. No restart needed. |
 | print.vtlabs.eu: 502 | Printer Pi off or its IP changed: `curl -sI http://192.168.1.25` from the main Pi. Give it a fixed IP in the router. |
+| A name opens Pi-hole's 404 page, or "Not secure" | The browser tried `http://` on port 80. Type `https://`, or give Caddy port 80 (Pi-hole web UI on 8082, `CADDY_HTTP_PORT=80`) so http redirects to https. |
